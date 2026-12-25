@@ -172,6 +172,15 @@ Network names, credentials, Pi addresses, node identities, and room-specific
 placement remain outside Git. The dashboard must remain usable on the portable
 router network without cloud or internet access.
 
+### Experimental room map
+
+[tools/room-map](../tools/room-map/README.md) is an optional SSH-only companion
+for the Pi. It reads fresh per-link amplitudes from the local RuView server and
+checks learned one-zone and paired-zone scenes on separate visits. Its trial
+data lives in memory. It does not modify the upstream calibration, firmware,
+portable dashboard or CI. Run the local tests with
+`python -m unittest discover -s tools/room-map` and `node --check tools/room-map/app.js`.
+
 ---
 
 ## 4. Hardware
