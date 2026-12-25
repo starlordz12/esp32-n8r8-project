@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RuView · Room map</title>
+  <link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+  <header><b><span class="logo">◉</span> RuView</b> <span>Room map</span><span id="connection">Connecting…</span></header>
+  <main>
+    <section>
+      <div class="top"><div><small id="mode">WI-FI SENSING</small><h1 id="headline">Waiting for data</h1></div>
+        <button id="preview" aria-pressed="false">Preview people</button></div>
+      <p id="detail" role="status"></p>
+      <div id="plan">
+        <svg viewBox="0 0 800 520" role="img" aria-label="Room plan with router paths, receivers and estimated zones">
+          <defs>
+            <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+              <path d="M32 0H0V32" fill="none" stroke="#253741"/>
+            </pattern>
+            <g id="person" stroke="#042c29" stroke-width="2">
+              <circle r="40" fill="#57f3ce" opacity=".18"/><path d="M-19 15Q-19 -4 0 -4T19 15V19H-19Z" fill="#70ffdc"/>
+              <circle cy="-10" r="11" fill="#bcfff0"/>
+            </g>
+          </defs>
+          <rect width="800" height="520" fill="url(#grid)"/>
+          <path d="M324 484H36V36H764V484H432" fill="none" stroke="#718590" stroke-width="9"/>
+          <path d="M324 484V380M324 380Q432 380 432 484" fill="none" stroke="#485f6e" stroke-width="2"/>
+          <g id="furniture"></g><g id="zones"></g><g id="paths"></g><g id="pins"></g><g id="people"></g>
+        </svg>
+        <span id="watermark" hidden>PREVIEW · SYNTHETIC</span>
+      </div>
+      <div class="legend"><span>◇ Router</span><span>● Receiver</span><span>┄ Radio path</span><span>◎ Learned zone</span></div>
+      <div class="top"><h2>Receiver links</h2><button id="edit">Edit layout</button></div>
+      <div id="links"></div>
+      <form id="layout" hidden>
+        <p>Drag markers to the actual locations. Select one and use arrow keys for fine adjustments. The drawing is schematic. Moving hardware requires new trials.</p>
+        <div id="names"></div>
+        <button class="primary">Save layout & reset trials</button> <button type="button" id="discard">Cancel</button>
+      </form>
+    </section>
+    <aside>
+      <small>ROOM TRAINING</small>
+      <h2 id="phase">Learn the room</h2>
+      <p id="instructions"></p>
+      <label for="scenes">Scenes to learn</label>
+      <select id="scenes">
+        <option value="2">One zone + empty</option><option value="3" selected>Two zones + empty</option>
+        <option value="4">Three zones + empty</option><option value="pair">Two zones + both together</option>
+        <option value="7">Three zones + all pairs</option>
+      </select>
+      <div id="trials"></div>
+      <div id="timer" hidden><strong id="countdown"></strong><progress id="progress"></progress><button id="cancel">Cancel trial</button></div>
+      <p id="notice" role="status"></p>
+      <button id="reset">Start over</button>
+      <details><summary>How to run a check</summary>
+        <p>Fix two or more receivers so their paths cross different parts of the room. Leave the map open. Choose Empty only when everyone can leave within 12 seconds.</p>
+        <p>For a single zone, have one person stay there. For a pair, have one person in each named zone. Hold position until the trial ends. Leave and return for each check.</p>
+        <p>Each scene needs 10 of 12 matches and zero wrong labels. The map waits for two consecutive matches. Unseen arrangements can still fool it.</p>
+      </details>
+      <p class="foot">Experimental scene matches only. No identity, body pose or continuous tracking. Layout stays in this browser. Training ends when the map server exits.</p>
+    </aside>
+  </main>
+</body>
+</html>
